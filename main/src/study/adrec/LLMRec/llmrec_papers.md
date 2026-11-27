@@ -112,7 +112,7 @@ Enhancer는 유형 C, Recommender는 유형 A·B와 겹치고, Agent와 Simulato
 | [Feed SR](https://arxiv.org/abs/2602.12354) (2026) | LinkedIn | CIKM | 3 | ✓ | 피드 랭킹용 산업 규모 시퀀셜 추천 |
 | [PrefixMem (LLMs Need Encoders)](https://arxiv.org/abs/2606.00324) (2026) | Pinterest | arXiv | 3 | ✓ | LLM의 Semantic ID 입력 인코더 |
 | [RecGPT-Mobile](https://arxiv.org/abs/2605.04726) (2026) | Alibaba (Taobao) | SIGIR | 2 | ✓ | 온디바이스 LLM 유저 의도 이해 |
-| [GenRec](https://arxiv.org/abs/2608.10257) (2026) | Netflix | arXiv | 미확인 | | 사내 파운데이션 LLM을 후학습한 전체 카탈로그 랭커 ([상세](#genrec-netflix-2026)) |
+| [GenRec](https://arxiv.org/abs/2608.10257) (2026) | Netflix | arXiv | 미확인 | | 사내 파운데이션 LLM을 후학습한 전체 카탈로그 랭커, 배치 지면 A/B에서 핵심 지표 +0.006% |
 
 TWIN V2, TransAct V2, DV365, LiRank, LONGER, RankMixer는 LLM을 쓰지 않는 시퀀스·랭킹 모델입니다. LLM식 스케일업의 비교 대상으로 포함했습니다.
 
@@ -229,45 +229,3 @@ LLM 추천 논문의 성능 주장을 어디까지 믿을지 판단하는 근거
 - NEO와 GLIDE는 위키 제목과 arXiv 제목이 달라서, 같은 날짜 스터디 글의 Spotify 논문 두 편에 대응시켰습니다. 링크가 다르면 수정이 필요합니다.
 - 아지트 스터디 글에서 논문 제목을 자동 추출했기 때문에, 영어 4단어 미만이거나 숫자로 시작하는 제목은 누락됐을 수 있습니다.
 - 인용이 거의 없거나 소속을 확인하지 못해 뺀 논문: [AdNanny](https://arxiv.org/abs/2602.01563), [Fine-Tuned LLM as a Complementary Predictor](https://arxiv.org/abs/2605.27856), MiniOneRec, KuaiFormer, OneSearch-V2, TM20K, TGR, Benchmark Leakage Trap, The Recall Ceiling of LLM Recommendation Reranking 등.
-
----
-
-## 개별 검토
-
-### GenRec (Netflix, 2026)
-
-[GenRec: An LLM-Backed Recommendation Ranker at Netflix](https://arxiv.org/abs/2608.10257) — 2026년 8월 공개, 9쪽 프리프린트.
-
-**세 기준 평가**
-
-| 기준 | 평가 |
-|---|---|
-| 출처 기관 | Netflix (저자 12명 중 11명) — 충족 |
-| 게재 여부 | arXiv만 있고 학회·저널 표기 없음 — 미충족 |
-| 인용수 | 미확인 (공개 3개월 시점) |
-
-**내용**
-
-- **대상**: Netflix 타이틀 전체 카탈로그 랭킹. 광고, 입찰, CTR/CVR 언급 없음.
-- **구조**: 오픈소스 LLM을 Netflix 데이터로 적응시킨 사내 파운데이션 LLM(1단계)을 랭킹 라벨과 리워드로 후학습(2단계). 모델 크기는 약 1B, 약 10B. 기반 모델 이름은 비공개.
-- **입력**: 시청 이력과 메타데이터를 자연어로 풀어 쓴 텍스트. Semantic ID는 쓰지 않고, LLM의 풀링된 hidden state와 아이템별 학습 임베딩을 결합해 카탈로그 전체에 softmax.
-- **서빙**: vLLM 기반 prefill-only 구성으로 forward 1회에 전체 후보 순위 산출. 배치 계산 지면 대상.
-
-**보고된 성과**
-
-- 오프라인: 프로덕션 모델보다 2단계 라벨을 약 40배 적게 쓰고 MRR 상대 +1.6%
-- 온라인: 트래픽 약 10%, 4주 A/B에서 핵심 지표 상대 +0.006%
-- 비용: 컨텍스트를 약 5,000토큰에서 약 1,700토큰으로 줄여 서빙 비용 약 1/3
-
-**광고추천 도입 관점의 한계**
-
-- 온라인 이득이 매우 작고 신뢰구간·검정 방법이 없음
-- 지연시간 수치가 없고, 배치 지면이라 가능한 구조라서 실시간 광고 랭킹에는 그대로 옮기기 어려움
-- 베이스라인이 "수년간 튜닝한 판별 모델"로만 기술되고 PLUM·OneRec·TIGER와 비교 없음
-- 데이터·모델·코드 모두 비공개
-
-**가져갈 부분**
-
-- 라벨 효율: 전환처럼 라벨이 희소한 광고 과제에 시사점
-- 2단계 학습의 기여도: 범용 LLM 대비 1단계 적응이 MRR +10~20%, 2단계 후학습이 추가 +35~50%. 범용 LLM을 도메인 적응 없이 바로 쓰면 안 된다는 근거
-- 컨텍스트 엔지니어링: 저신호 이벤트 제거, 반복 시청 압축, 오래된 이력 요약
