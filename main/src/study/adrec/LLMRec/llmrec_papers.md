@@ -27,7 +27,7 @@
 | 페르소나·에이전트 | LLM이 사용자를 대신하거나 대화·도구 호출·설명으로 추천을 이끎 |
 | 서빙·스케일링 | 적용 방식보다 대형 모델의 확장, 증류, 서빙이 주제 |
 
-각 장 첫머리의 "1차 참고 논문"은 인용수, 출처 기관, 게재처 세 기준으로 그 장에서 고른 것입니다. 광고 관련성이나 스터디 여부는 반영하지 않았고, 광고 논문은 표 아래에 따로 언급했습니다.
+각 장 첫머리의 "1차 참고 논문"은 인용수, 출처 기관, 게재처 세 기준으로 그 장에서 고른 것입니다. 편수는 고정하지 않고, 인용 100회 이상이면서 게재됐거나 빅테크 출처인 논문을 장당 최대 6편까지 넣었습니다. 광고 관련성이나 스터디 여부는 반영하지 않았고, 광고 논문은 표 아래에 따로 언급했습니다.
 
 한 논문이 두 방식에 걸치면 주된 방식 하나에만 넣었습니다. 서베이(7장)와 평가·신뢰도(8장)는 적용 방식과 무관해 따로 뒀습니다.
 
@@ -118,6 +118,8 @@ Semantic ID 생성, 디코딩, 학습 안정성처럼 생성형 백본을 만들
 | 1 | [HSTU](https://arxiv.org/abs/2402.17152) | Meta | ICML | 436 | 세 기준 모두 충족. 조 단위 파라미터 생성 추천을 실배포한 사례 |
 | 2 | [Recformer](https://arxiv.org/abs/2305.13731) | UCSD, Amazon | KDD | 445 | 세 기준 모두 충족. 아이템을 텍스트로 표현해 언어 모델로 점수화 |
 | 3 | [UniSRec](https://arxiv.org/abs/2206.05941) | Renmin Univ. | KDD | 445 | 세 기준 모두 충족. 텍스트 기반 범용 시퀀스 표현의 출발점 |
+| 4 | [MTGR](https://arxiv.org/abs/2505.18654) | Meituan | CIKM | 146 | 세 기준 모두 충족. 기존 랭킹 피처를 유지한 채 생성형 구조로 확장한 배포 사례 |
+| 5 | [HLLM](https://arxiv.org/abs/2409.12740) | ByteDance | arXiv | 143 | 미게재지만 빅테크 논문이고 인용 100회 이상. 사전학습 LLM을 아이템·유저 인코더로 쓰는 계층 구조 |
 
 광고 논문 중에서는 LLaTTE(Meta, KDD, 22)가 세 기준을 가장 잘 충족합니다.
 
@@ -153,6 +155,9 @@ Semantic ID 생성, 디코딩, 학습 안정성처럼 생성형 백본을 만들
 | 1 | [P5](https://arxiv.org/abs/2203.13366) | Rutgers | RecSys | 1,143 | 전체 목록에서 인용 최상위. 추천을 텍스트 생성 문제로 바꾼 출발점 |
 | 2 | [TALLRec](https://arxiv.org/abs/2305.00447) | USTC, NUS | RecSys | 982 | 세 기준 모두 충족. LLM을 추천용으로 파인튜닝하는 표준 방법 |
 | 3 | [LLM은 제로샷 랭커](https://arxiv.org/abs/2305.08845) | Renmin Univ., UCSD | ECIR | 711 | 세 기준 모두 충족. 파인튜닝 없이 LLM이 할 수 있는 것과 한계를 정리 |
+| 4 | [InstructRec](https://arxiv.org/abs/2305.07001) | Renmin Univ. | ACM TOIS | 444 | 세 기준 모두 충족, 저널 게재. 추천을 지시문 따르기로 정식화 |
+| 5 | [M6-Rec](https://arxiv.org/abs/2205.08084) | Alibaba | arXiv | 328 | 미게재지만 빅테크 논문이고 인용 300회 이상. 이 장에서 유일한 산업 배포 사례 |
+| 6 | [CoLLM](https://arxiv.org/abs/2310.19488) | USTC | IEEE TKDE | 269 | 세 기준 모두 충족, 저널 게재. 협업 임베딩을 LLM 입력에 통합 |
 
 광고 논문 중에서는 RARE(Tencent, EMNLP, 18)가 세 기준을 가장 잘 충족합니다.
 
@@ -183,6 +188,7 @@ Semantic ID 생성, 디코딩, 학습 안정성처럼 생성형 백본을 만들
 | 1 | [RLMRec](https://arxiv.org/abs/2310.15950) | HKU | WWW | 520 | 이 장에서 인용 최상위. LLM 표현으로 협업 필터링을 보강 |
 | 2 | [KAR](https://arxiv.org/abs/2306.10933) | Huawei, SJTU | RecSys | 241 | 세 기준 모두 충족. 공개 벤치마크와 프로덕션 A/B를 함께 보고한 저위험 도입 경로 |
 | 3 | [LLM-ESR](https://arxiv.org/abs/2405.20646) | CityU HK | NeurIPS | 184 | 세 기준 모두 충족. LLM 임베딩으로 롱테일 문제를 보강 |
+| 4 | [LLMEmb](https://arxiv.org/abs/2409.19925) | CityU HK | AAAI | 105 | 세 기준 모두 충족. LLM을 임베딩 생성기로만 쓰는 가장 단순한 경로 |
 
 광고 논문은 Taiji(Kuaishou, arXiv, 2) 한 편뿐이고 인용수와 게재 기준은 충족하지 못합니다.
 
@@ -219,6 +225,8 @@ Semantic ID 생성, 디코딩, 학습 안정성처럼 생성형 백본을 만들
 | 1 | [LLMs as Zero-Shot Conversational Recommenders](https://arxiv.org/abs/2308.10053) | UCSD, Netflix | CIKM | 322 | 세 기준 모두 충족. LLM이 콘텐츠 지식에 강하고 협업 지식에 약하다는 진단 |
 | 2 | [InteRecAgent](https://arxiv.org/abs/2308.16505) | Microsoft Research | ACM TOIS | 317 | 세 기준 모두 충족, 저널 게재. LLM이 추천 도구를 호출하는 구조 |
 | 3 | [RecMind](https://arxiv.org/abs/2308.14296) | Amazon | NAACL | 265 | 세 기준 모두 충족. LLM 기반 추천 에이전트 |
+| 4 | [Agent4Rec](https://arxiv.org/abs/2310.10108) | NUS | SIGIR | 216 | 세 기준 모두 충족. LLM 에이전트로 사용자를 시뮬레이션하는 범주의 출발점 |
+| 5 | [XRec](https://arxiv.org/abs/2406.02377) | HKU | EMNLP | 126 | 세 기준 모두 충족. LLM 기반 추천 설명 생성 |
 
 ### 전체 목록
 
@@ -245,6 +253,7 @@ LLM을 쓰지 않는 시퀀스·랭킹 모델이 많습니다. LLM식 스케일�
 | 1 | [Wukong](https://arxiv.org/abs/2403.02545) | Meta | ICML | 188 | 세 기준 모두 충족. 추천 모델의 스케일링 법칙, Meta GEM의 기반 구조 |
 | 2 | [LONGER](https://arxiv.org/abs/2505.04421) | ByteDance | RecSys | 139 | 세 기준 모두 충족. 초장기 시퀀스를 산업 규모로 모델링 |
 | 3 | [RankMixer](https://arxiv.org/abs/2507.15551) | ByteDance | CIKM | 131 | 세 기준 모두 충족. 랭킹 모델 스케일업 |
+| 4 | [TWIN V2](https://arxiv.org/abs/2407.16357) | Kuaishou | CIKM | 92 | 인용 100회에는 못 미치지만 그다음 논문(41회)과 격차가 큼. 초장기 행동 시퀀스 CTR 모델링 |
 
 광고 논문 중에서는 ExFM(Meta, WWW, 28)이 세 기준을 가장 잘 충족합니다.
 
