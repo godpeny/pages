@@ -302,9 +302,27 @@ $$
 {\displaystyle {\text{IGR}}(T,a)={\text{IG}}(T,a)/{\text{SplitInformation}}(T)}
 $$
 
-### Relative Information Gain
+### Relative Information Gain (RIG)
 https://arxiv.org/pdf/2510.04277 
 https://www.emergentmind.com/topics/relative-information-gain
+
+```python
+ctr     = clip(val_clk_sum / val_imp_sum, 1e-6, 1-1e-6)     # 실제 CTR
+entropy = -(ctr·log(ctr) + (1-ctr)·log(1-ctr))               # 라벨 entropy H(Y)
+val_rig = 1 - val_log_loss / entropy
+```
+
+정보이론에서 RIG는 라벨(클릭 여부)이 가진 불확실성 중 피처로 줄인 비율입니다.
+
+- entropy H(Y): 정보가 없을 때 클릭 여부의 불확실성입니다. 평균 CTR만 예측하는 상수 모델의 log loss와 같습니다.
+- log loss: 피처를 보고 예측한 뒤에도 남은 불확실성입니다. 참 조건부 entropy H(Y|X)를 모델로 추정한 값입니다.
+- 정보 이득 IG = I(X;Y) = H(Y) − H(Y|X): 피처 X를 알아서 줄어든 불확실성, 즉 X가 Y에 대해 가진 정보량(상호정보량)입니다. 실제 계산에서는 entropy − log loss로 추정합니다.
+- RIG = IG / H(Y) = 1 − log loss / entropy: 정보 이득을 원래 불확실성 H(Y)로 나눈 상대값입니다. 정보 이득이 원래 불확실성의 몇 %인지를 나타냅니다.
+
+#### 해석
+- RIG가 0이면 평균 CTR만 쓰는 모델과 같고, 1이면 완벽한 예측입니다. 음수면 상수 모델보다 못한 것으로, 주로 calibration 오류 때문입니다.
+- 모델이 불완전한 만큼 log loss가 커지므로, RIG는 피처가 가진 정보량의 하한입니다. 같은 데이터에서 RIG가 높을수록 참 분포에 가까운 모델입니다.
+- IG 원래 값은 CTR 수준에 따라 크기가 달라집니다. H(Y)로 나눠 정규화했기 때문에 CTR 수준이 다른 데이터끼리도 비교할 수 있습니다.
 
 ## Mutual Information
 ### Relation to Kullback–Leibler divergence
