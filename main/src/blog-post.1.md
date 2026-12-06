@@ -608,13 +608,29 @@ Therefore, model never learns anything meaningful. This is called "Symmetry Brea
 #### Initialization for Relu
 
 ### Xavier Initialization (Glorot Initialization) and He Initialization (Kaiming Initialization)
-Xavier Initialization 혹은 Glorot Initialization라고도 불리는 초기화 방법은 이전 노드와 다음 노드의 개수에 의존하는 방법이다. Uniform 분포를 따르는 방법과 Normal분포를 따르는 두가지 방법이 사용된다.  
-(우리는 Normal Distribution 경우만 확인한다.)  
+Xavier Initialization 혹은 Glorot Initialization라고도 불리는 초기화 방법은 이전 노드와 다음 노드의 개수에 의존하는 방법이다. Uniform 분포를 따르는 방법과 Normal 분포를 따르는 두 가지 방법이 사용된다. 두 방법은 분포의 모양만 다르고, 가중치의 분산은 같다.
+
 The recommended initialization method for finding appropriate initialization values is Xavier initialization (or one of its derived methods), for every layer $l$,
+
+**Normal Distribution**
+
 $$
-W^{[l]} \sim \mathcal{N}(\mu = 0, \sigma^2 = \frac{1}{n^{[l-1]}}) \text{ or } \mathcal{N}\left(0, \frac{2}{n^{[l-1]} + n^{[l]}}\right)
- \\
+W^{[l]} \sim \mathcal{N}\left(\mu = 0, \sigma^2 = \frac{1}{n^{[l-1]}}\right) \text{ or } \mathcal{N}\left(0, \frac{2}{n^{[l-1]} + n^{[l]}}\right)
 $$
+
+**Uniform Distribution**
+
+$$
+W^{[l]} \sim \mathcal{U}\left(-\sqrt{\frac{3}{n^{[l-1]}}}, +\sqrt{\frac{3}{n^{[l-1]}}}\right) \text{ or } \mathcal{U}\left(-\sqrt{\frac{6}{n^{[l-1]} + n^{[l]}}}, +\sqrt{\frac{6}{n^{[l-1]} + n^{[l]}}}\right)
+$$
+
+Uniform 분포 $\mathcal{U}(-a, +a)$ 의 분산은 $\frac{a^2}{3}$ 이다. 이 값을 Normal 분포의 분산과 같게 두면 범위 $a$ 가 정해진다.
+
+$$
+\frac{a^2}{3} = \frac{2}{n^{[l-1]} + n^{[l]}} \quad \Rightarrow \quad a = \sqrt{\frac{6}{n^{[l-1]} + n^{[l]}}}
+$$
+
+여기서 $n^{[l-1]}$ 은 이전 층의 노드 개수(fan-in), $n^{[l]}$ 은 현재 층의 노드 개수(fan-out)이다. 각 분포의 앞쪽 식은 fan-in 만 쓰는 형태이고, 뒤쪽 식은 fan-in 과 fan-out 을 함께 쓰는 형태이다. PyTorch 의 `xavier_normal_` 과 `xavier_uniform_` 은 뒤쪽 식을 쓴다.
 
 Xavier initialization is designed to work well with tanh or sigmoid activation functions(linear activation function).  
 
