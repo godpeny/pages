@@ -223,6 +223,16 @@ FNW 는 음성으로 먼저 들어간 샘플의 영향이, 뒤따라 들어오�
 | 지연 분포 | 클릭하는 사람들이 발송 후 몇 분 뒤에 클릭하는지의 분포. 예: 10분 안에 30%, 20분 안에 40% |
 | 지수 분포 | 지연 분포의 모양을 단순하게 가정할 때 쓰는 분포. 직후에 가장 많이 발생하고 시간이 갈수록 일정한 비율로 줄어든다 |
 
+### 논문 표 읽는 법
+
+각 방법의 논문 표는 다음 기준으로 작성했다.
+
+- **인용**과 **게재처**는 Semantic Scholar 조회값이다 (조회일 2026-12-08). Desautels 등의 인용 수는 같은 논문의 2012년 ICML 판과 합쳐진 수치다.
+- **기관**은 Semantic Scholar·OpenAlex 의 저자 소속 정보와 논문 첫 장을 기준으로 적었다.
+- **검증**은 논문의 주된 근거다. "배포" 는 실제 서비스 적용이나 온라인 A/B 테스트, "실데이터" 는 서비스 로그를 쓴 오프라인 실험, "공개" 는 공개 데이터 실험, "시뮬레이션" 은 가상 데이터 실험, "이론" 은 수학적 증명이 중심인 경우다.
+- 성과 수치는 모두 각 논문의 자체 보고값이다.
+- "미확인" 은 조회되지 않았거나 원문을 확인하지 못한 항목이다.
+
 ### 방법 1 — 발송한 지 얼마 안 된 건은 발송 수를 줄여서 센다
 
 **생각의 출발점.** 지금은 클릭률을 "클릭 수 ÷ 발송 수" 로 계산한다. 그런데 10분 전에 보낸 9,000건은 클릭할 시간이 10분밖에 없었다. 이 9,000건을 1시간 전에 보낸 9,000건과 똑같이 분모에 넣는 것이 문제다.
@@ -243,20 +253,20 @@ $$
 
 **필요한 것.** "몇 분 안에 클릭의 몇 % 가 도착하는가" 를 알아야 한다. 이 값이 틀리면 보정도 틀린다. 아래 네 논문은 같은 계산식을 쓰고, 이 값을 어떻게 얻는지와 어떤 모델에 적용하는지가 다르다.
 
-| 논문 | 지연 분포를 어떻게 얻나 | 유저 피처 | 검증 |
-|---|---|---|---|
-| Vernade 등 (2017) | 미리 안다고 가정 | 쓰지 않음 | 시뮬레이션 |
-| Wang 등 (2022) | 실험 중에 소재별로 추정 | 쓰지 않음 | JD.com 실험 플랫폼에 적용. 효과 수치 비공개 |
-| Gigli·Stella (2024) | 실험 중에 추정. 분포의 모양을 가정하지 않음 | 씀 | 공개 데이터 실험 |
-| TWICE (2026) | 신경망이 함께 학습 | 씀 | Kwai 서비스 전체에 적용, 전환 +2.06% |
+| 논문 | 논문 제목 | 기관 | 게재처 | 인용 | 지연 분포를 어떻게 얻나 | 유저 피처 | 검증 |
+|---|---|---|---|---|---|---|---|
+| [Vernade 등](https://arxiv.org/abs/1706.09186) (2017) | Stochastic Bandit Models for Delayed Conversions | Télécom ParisTech · CNRS · Criteo | UAI | 118 | 미리 안다고 가정 | 쓰지 않음 | 시뮬레이션 |
+| [Wang 등](https://arxiv.org/abs/2202.00846) (2022) | Adaptive Experimentation with Delayed Binary Feedback | JD.com | WWW | 9 | 실험 중에 소재별로 추정 | 쓰지 않음 | 배포. 실험 플랫폼에 적용, 효과 수치 비공개 |
+| [Gigli·Stella](https://proceedings.mlr.press/v244/gigli24a.html) (2024) | Bootstrap Your Conversions: Thompson Sampling for Partially Observable Delayed Rewards | 미확인 | UAI | 1 | 실험 중에 추정. 분포의 모양을 가정하지 않음 | 씀 | 공개 |
+| [TWICE](https://arxiv.org/abs/2607.25404) (2026) | TWICE: Two-Clock, Two-Window Learning for Long-Horizon Conversion Prediction in Online Advertising | Kuaishou | arXiv (프리프린트) | 0 | 신경망이 함께 학습 | 씀 | 배포. 서비스 전체 적용, 전환 +2.06% |
 
-**[Vernade 등](https://arxiv.org/abs/1706.09186) (UAI 2017) — 계산식을 처음 제안.**
+**Vernade 등 (2017) — 계산식을 처음 제안.**
 
 - 위 계산식을 제안했다. 지연 분포는 모든 후보에 공통이고 미리 알고 있다고 가정한다.
 - 일정 시간이 지나면 전환이 와도 인정하지 않는 경우도 다룬다. 이때는 $F$ 에 상한을 둔다.
 - 이 클릭률에 UCB 를 붙여 다음 후보를 고른다.
 
-**[Wang 등](https://arxiv.org/abs/2202.00846) (WWW 2022, JD.com) — 지연 분포를 모를 때 함께 추정.**
+**Wang 등 (2022) — 지연 분포를 모를 때 함께 추정.**
 
 광고 소재 여러 개 중 전환율이 가장 높은 것을 찾는 실험에 적용했다. 지연 분포를 실험 데이터에서 구한다. 여기에는 순환 문제가 있다. 지연 분포를 구하려면 최종 전환율을 알아야 하고, 전환율을 구하려면 지연 분포가 필요하다. 그래서 두 단계를 번갈아 반복한다.
 
@@ -273,13 +283,13 @@ $$
 - 이 논문은 **과거 데이터에서 구한 지연 분포를 쓰면 안 된다**고 주장한다. 소재에 따라 지연 자체가 달라질 수 있기 때문이다.
 - 1단계의 $w$ 는 기존 위키에 정리한 ULC 의 보정 라벨과 같은 식이다.
 
-**[Gigli·Stella](https://proceedings.mlr.press/v244/gigli24a.html) (UAI 2024) — 유저 피처를 쓰는 경우.**
+**Gigli·Stella (2024) — 유저 피처를 쓰는 경우.**
 
 - Wang 등과 비슷하게 전환율과 지연 분포를 번갈아 추정하되, 유저 피처를 쓰는 모델에 적용한다.
 - 지연 분포를 지수 분포 같은 특정 모양으로 가정하지 않고 데이터에서 직접 추정한다.
 - 초록만 확인해서 세부 방법은 적지 않는다.
 
-**[TWICE](https://arxiv.org/abs/2607.25404) (2026 프리프린트, Kwai) — 같은 원리를 신경망으로.**
+**TWICE (2026) — 같은 원리를 신경망으로.**
 
 - 모델의 예측을 "최종 전환율 × 관측 시점까지 도착하는 비율 $F$" 로 둔다. 이 예측을 "그 시점까지 전환했는가" 라는 라벨과 비교해 학습한다.
 - $F$ 는 모델의 별도 출력이 구간별 비율로 학습한다. $F$ 의 오차가 전환율 학습에 영향을 주지 않도록 둘의 학습을 분리한다.
@@ -295,7 +305,11 @@ $$
 - 20분 이후의 클릭을 버린다. 우리 데이터에서는 클릭의 절반 이상이 여기에 해당한다.
 - 구하는 값이 "최종 클릭률" 이 아니라 "20분 클릭률" 이다. 클릭이 늦게 오는 소재는 실제보다 낮게 평가된다.
 
-**[Vernade 등](https://proceedings.mlr.press/v119/vernade20a.html) (ICML 2020).**
+| 논문 | 논문 제목 | 기관 | 게재처 | 인용 | 유저 피처 | 검증 |
+|---|---|---|---|---|---|---|
+| [Vernade 등](https://proceedings.mlr.press/v119/vernade20a.html) (2020) | Linear Bandits with Stochastic Delayed Feedback | Amazon · DeepMind · Magdeburg 대 | ICML | 85 | 씀 | 시뮬레이션. Criteo 데이터 기반 실험 포함 |
+
+**Vernade 등 (2020).**
 
 - 유저 피처를 쓰는 모델에 이 방법을 적용했다. 기준 시간 안에 전환되지 않으면 실패로 확정한다.
 - 모델이 맞히는 대상은 "기준 시간 안 전환율" 이다. 이는 최종 전환율에 일정 비율을 곱한 값이다.
@@ -306,22 +320,28 @@ $$
 
 **방법.** 최종 결과 (클릭) 는 늦게 오지만, 그 전에 들어오는 신호 (열람) 가 있다. 이 신호로 최종 결과를 미리 추정한다. 예를 들어 "발송 10분 만에 열람률이 높다" 는 사실로 "최종 클릭률도 높을 것" 이라고 먼저 판단한다.
 
-**[Impatient Bandits](https://arxiv.org/abs/2307.09943) (KDD 2023, Spotify).**
+| 논문 | 논문 제목 | 기관 | 게재처 | 인용 | 먼저 오는 신호 | 검증 |
+|---|---|---|---|---|---|---|
+| [Impatient Bandits](https://arxiv.org/abs/2307.09943) (2023) | Impatient Bandits: Optimizing Recommendations for the Long-Term Without Delay | Spotify · Columbia 대 | KDD | 30 | 추천 후 초기 며칠의 청취 반응 | 배포. A/B 테스트, 신규 콘텐츠 지표 50% 이상 개선 |
+| [GDFM](https://arxiv.org/abs/2206.00407) (2022) | Generalized Delayed Feedback Model with Post-Click Information in Recommender Systems | 난징대 | NeurIPS | 17 | 장바구니 담기 등 구매 전 행동 | 공개 |
+| [Vernade 등](https://arxiv.org/abs/2006.02119) (2020) | Non-Stationary Delayed Bandits with Intermediate Observations | Google DeepMind | ICML | 22 | 선택 직후 관측되는 중간 상태 | 이론 |
+| [Esposito 등](https://arxiv.org/abs/2305.19036) (2023) | Delayed Bandits: When Do Intermediate Observations Help? | Milan 대 · Copenhagen 대 등 | ICML | 11 | 선택 직후 관측되는 중간 상태 | 이론 |
+
+**Impatient Bandits (2023).**
 
 - 목표 지표는 "추천 후 60일 동안의 청취 일수" 다. 60일을 기다릴 수 없어서, 1일차·2일차 반응처럼 먼저 들어오는 값을 쓴다.
 - 과거 콘텐츠의 데이터로 "초기 반응과 60일 성과의 관계" 를 미리 구해 둔다.
 - 새 콘텐츠는 이 관계를 출발점으로 삼고, 반응이 하루치씩 들어올 때마다 60일 성과의 추정 범위를 좁힌다.
 - 그 추정 범위로 톰슨 샘플링을 한다. 추정이 불확실한 초반에는 노출이 여러 콘텐츠에 분산된다.
 - 전제 조건은 새 콘텐츠가 과거 콘텐츠와 성격이 비슷해야 한다는 것이다.
-- 실서비스 A/B 테스트에서 새로 나온 콘텐츠의 지표가 50% 이상 개선됐다.
 
-**[GDFM](https://arxiv.org/abs/2206.00407) (NeurIPS 2022).**
+**GDFM (2022).**
 
 - 구매보다 먼저 일어나는 행동 (장바구니 담기 등) 을 구매 예측 모델의 학습에 쓴다.
 - "구매할 사람과 구매하지 않을 사람에게서 그 행동이 각각 얼마나 나오는가" 를 별도 모델로 미리 학습해 두고, 구매 예측 모델은 이 관계를 거쳐 행동 데이터로 학습한다.
-- 공개 데이터 실험만 있다. 자세한 내용은 기존 위키에 있다.
+- 자세한 내용은 기존 위키에 있다.
 
-**[Vernade 등](https://arxiv.org/abs/2006.02119) (ICML 2020), [Esposito 등](https://arxiv.org/abs/2305.19036) (ICML 2023).**
+**Vernade 등 (2020), Esposito 등 (2023).**
 
 - 먼저 오는 신호가 언제 도움이 되는지를 수학적으로 분석한 이론 논문이다.
 - 결론은 중간 신호의 종류가 적고 최종 결과의 지연이 길수록 도움이 된다는 것이다. 열람은 "열람함 / 안 함" 두 종류뿐이므로 조건에 맞는다.
@@ -335,7 +355,13 @@ $$
 
 **한계.** 이 방법은 클릭률이 낮게 계산되는 문제 자체는 고치지 않는다. 증상을 줄일 뿐이다.
 
-**[Chapelle·Li](https://papers.nips.cc/paper/2011/hash/e53a0a2978c28872a4505bdb51db06dc-Abstract.html) (NIPS 2011) — 두 방식을 실험으로 비교.**
+| 논문 | 논문 제목 | 기관 | 게재처 | 인용 | 접근 | 검증 |
+|---|---|---|---|---|---|---|
+| [Chapelle·Li](https://papers.nips.cc/paper/2011/hash/e53a0a2978c28872a4505bdb51db06dc-Abstract.html) (2011) | An Empirical Evaluation of Thompson Sampling | Yahoo | NIPS | 1,732 | 선택 규칙 비교 (UCB 대 톰슨 샘플링) | 실데이터. Yahoo 뉴스 로그 |
+| [Chennu 등](https://arxiv.org/abs/2106.11294) (2021) | Smooth Sequential Optimisation with Delayed Feedback | Apple | KDD 워크숍 | 2 | 추정값을 여러 회차에 걸쳐 완만하게 | 시뮬레이션 |
+| [Desautels 등](https://jmlr.org/papers/v15/desautels14a.html) (2014) | Parallelizing Exploration-Exploitation Tradeoffs in Gaussian Process Bandit Optimization | Caltech · ETH Zurich | JMLR | 518 | 결과가 안 나온 건을 평균으로 대체 | 이론 |
+
+**Chapelle·Li (2011) — 두 방식을 실험으로 비교.**
 
 결과를 모델에 반영하는 시점을 일부러 늦추고, UCB 와 톰슨 샘플링의 손실을 비교했다. 손실은 "처음부터 가장 좋은 후보만 골랐을 때보다 덜 얻은 양" 이다.
 
@@ -350,7 +376,7 @@ $$
 - Yahoo 뉴스 실제 데이터에서도 결과 반영이 10분, 30분, 60분 늦어질 때 같은 경향을 확인했다.
 - 현재 우리 방식 (예측 1위에 몰아주기) 은 무작위 요소가 적다는 점에서 UCB 쪽에 가깝다.
 
-**[Chennu 등](https://arxiv.org/abs/2106.11294) (KDD 2021 워크숍, Apple) — 추정값을 완만하게.**
+**Chennu 등 (2021) — 추정값을 완만하게.**
 
 - 다루는 환경이 우리와 같다. 여러 회차로 나눠 갱신하고, 갱신 간격이 지연 시간보다 짧다.
 - 최신 회차의 결과만으로 추정하면 발송 비율이 회차마다 출렁인다는 것을 보였다. 지난 회차의 반응이 뒤늦게 들어오면서 추정값이 높아졌다 낮아졌다를 반복하기 때문이다.
@@ -359,7 +385,7 @@ $$
 - 시뮬레이션에서 발송 비율의 출렁임이 최대 3.8배 줄었다.
 - 논문이 직접 밝힌 한계가 있다. 초반 클릭률이 실제보다 낮게 계산되는 문제는 그대로 남는다.
 
-**[Desautels 등](https://jmlr.org/papers/v15/desautels14a.html) (JMLR 2014) — 결과가 안 나온 건을 평균으로 채운다.**
+**Desautels 등 (2014) — 결과가 안 나온 건을 평균으로 채운다.**
 
 - 결과가 아직 안 나온 건은 "지금까지의 평균만큼 나올 것" 으로 채워 넣는다. 평균은 변하지 않고, 추정의 불확실성만 줄어든 것으로 처리한다.
 - 다른 종류의 모델을 다룬 이론 논문이라 방법을 그대로 쓸 수는 없다. 원칙만 참고한다.
