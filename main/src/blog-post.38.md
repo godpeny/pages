@@ -39,9 +39,26 @@ A clustering algorithm uses the similarity metric to cluster data. For example, 
 Because clustering doesn't produce or include a ground "truth" against which you can verify the output, it's important to check the result against your expectations at both the cluster level and the example level. If the result looks odd or low-quality, experiment with the previous three steps. Continue iterating until the quality of the output meets your needs.
 
 ## Data preparation
-- Normalizing data: You can transform data for multiple features to the same scale by normalizing the data.
-- Z-scores: Whenever you see a dataset roughly shaped like a Gaussian distribution, you should calculate z-scores for the data. 
+### Z-score
+ Whenever you see a dataset roughly shaped like a Gaussian distribution, you should calculate z-scores for the data. 
 Z-scores are the number of standard deviations a value is from the mean. 
+
+$$
+z = X / W
+$$
+
+- X: 실험에서 관측한 효과 (실험군과 대조군의 차이, 예: 상대 리프트)
+- W: X의 표준오차 (같은 실험을 반복했을 때 X가 우연히 흔들리는 폭)
+- z: 관측한 효과가 흔들림 폭의 몇 배인지 나타내는 값
+
+통계학에서는 z 통계량 또는 검정 통계량이라고 부릅니다.
+
+### Z-score 의미
+효과의 확실함을 나타냅니다. 실제 효과가 0이면 z는 표준정규분포(평균 0, 표준편차 1)를 따릅니다. 그래서 z가 0에서 멀수록 "우연히 이렇게 나왔다"고 보기 어렵습니다.
+단위가 없습니다. X를 W로 나누었기 때문에 지표나 표본 크기가 다른 실험끼리도 같은 잣대로 비교할 수 있습니다.
+
+- Normalizing data: You can transform data for multiple features to the same scale by normalizing the data.
+
 - Log transforms: When a dataset perfectly conforms to a power law distribution, where data is heavily clumped at the lowest values, use a log transform.
 - Quantiles: Binning the data into quantiles works well when the dataset does not conform to a known distribution. It means dividing the dataset into intervals that each contain equal numbers of examples, and assigning the quantile index to each example.
 
