@@ -62,6 +62,63 @@ $$
 - Log transforms: When a dataset perfectly conforms to a power law distribution, where data is heavily clumped at the lowest values, use a log transform.
 - Quantiles: Binning the data into quantiles works well when the dataset does not conform to a known distribution. It means dividing the dataset into intervals that each contain equal numbers of examples, and assigning the quantile index to each example.
 
+### R^2 Score (coefficient of determinatio = 결정계수)
+
+#### 정의
+
+```
+R² = 1 − (잔차 제곱합) / (전체 제곱합)
+   = 1 − Σ(y − ŷ)² / Σ(y − ȳ)²
+```
+
+| 기호 | 뜻 |
+|---|---|
+| y | 실제 값 |
+| ŷ | 모델의 예측값 |
+| ȳ | 실제 값의 평균 |
+| Σ(y − ŷ)² | 모델 예측의 오차 제곱합 |
+| Σ(y − ȳ)² | 평균만으로 예측했을 때의 오차 제곱합 |
+
+회귀 모델의 평가 지표이며, coefficient of determination이라고 부릅니다.
+
+#### 의미
+
+"항상 평균으로 예측하는 모델"에 비해 오차를 얼마나 줄였는가를 나타냅니다.
+
+| R² | 읽는 법 |
+|---|---|
+| 1 | 모든 값을 정확히 예측 |
+| 0.7 | 평균 예측 대비 오차 제곱합을 70% 줄임 |
+| 0 | 평균으로 예측하는 것과 같은 수준 |
+| 음수 | 평균으로 예측하는 것보다 못함 |
+
+"y의 분산 중 모델이 설명하는 비율"이라고도 말합니다. 이 해석은 절편이 있는 선형회귀를 학습 데이터에서 평가할 때 정확히 성립하고, 그때는 R²가 0과 1 사이에 있습니다. 테스트 데이터나 비선형 모델에서는 음수가 나올 수 있습니다.
+
+#### 계산 예시
+
+실제 값이 1, 2, 3, 4, 5이고 예측값이 1.2, 1.9, 3.1, 3.8, 5.0인 경우:
+
+- 평균 ȳ = 3, 전체 제곱합 = 4 + 1 + 0 + 1 + 4 = 10
+- 잔차 제곱합 = 0.04 + 0.01 + 0.01 + 0.04 + 0 = 0.10
+- R² = 1 − 0.10 / 10 = 0.99
+
+### 주의할 점
+
+- **오차의 크기는 알려 주지 않습니다.** 실제 오차가 얼마인지는 RMSE나 MAE를 함께 봐야 합니다.
+- **데이터의 분산에 따라 달라집니다.** 같은 모델, 같은 오차라도 y의 분산이 큰 데이터에서는 R²가 높게 나옵니다. 서로 다른 데이터셋 사이의 R² 비교는 의미가 약합니다.
+- **변수를 추가하면 학습 데이터의 R²는 내려가지 않습니다.** 변수 수가 다른 모델을 비교할 때는 수정 R²(adjusted R²)나 검증 데이터의 R²를 씁니다.
+- **R²가 높다고 모델이 옳은 것은 아닙니다.** 인과관계를 뜻하지 않고, 과적합된 모델도 학습 데이터에서는 높게 나옵니다.
+- **분류 문제에는 쓰지 않습니다.** CTR·CVR 예측 같은 확률 예측에는 log loss, AUC, calibration 지표를 씁니다.
+
+### z-score와의 차이
+
+| | z-score | R² |
+|---|---|---|
+| 재는 대상 | 실험에서 추정한 효과 하나 | 모델의 예측 전체 |
+| 뜻 | 효과가 얼마나 확실한가 | 예측이 실제 값에 얼마나 잘 맞는가 |
+| 식 | X / W | 1 − Σ(y − ŷ)² / Σ(y − ȳ)² |
+| 쓰는 곳 | A/B 테스트 유의성 판정 | 회귀 모델 평가 |
+
 ## K-Means Clustering
 See SubTopic "K-means Clustering" in Topic "EM Algorithm"
 
