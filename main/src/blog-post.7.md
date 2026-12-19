@@ -78,7 +78,8 @@ a^{\langle t \rangle} = g(W_{aa} a^{\langle t-1 \rangle} + W_{ax} x^{\langle t \
 = g \left( W_a \begin{bmatrix} a^{\langle t-1 \rangle}, x^{\langle t \rangle} \end{bmatrix} + b_a \right)
 $$
 Let's understand the the simplified notation of $a^{\langle t \rangle}$ above. First, by putting two matrices $W_{aa}$ and $W_{ax}$ side by side horizontally. 
-$$W_a = \left[ W_{aa} \, \big| \, W_{ax} \right] \in \mathbb{R}^{(100 \times 10100)}$$ 
+$$
+W_a = \left[ W_{aa} \, \big| \, W_{ax} \right] \in \mathbb{R}^{(100 \times 10100)}$$ 
 Secondly, similarly, take two vector $a$ and $x$ and stack together.
 $$
 \left[ a^{\langle t-1 \rangle},\ x^{\langle t \rangle} \right]
