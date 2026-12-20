@@ -488,3 +488,6 @@ MHA: Query 헤드가 16개 있다면, Key 헤드도 16개, Value 헤드도 16개
 Q-GQA-8은 88% 캐시 절감과 함께 PPL 증가가 3.08%에 불과했습니다.
 
 특히 5가지 표준 벤치마크(ARC, HellaSwag, PIQA 등) 5-shot 다운스트림 과제 평가에서 Q-GQA-8은 평균 정확도 36.72%를 기록하여, Baseline QKV(36.40%)와 거의 대등하거나 미세하게 우수한 실성능을 보여주었습니다
+
+## Foundation–Expert Paradigm
+https://arxiv.org/pdf/2508.02929
