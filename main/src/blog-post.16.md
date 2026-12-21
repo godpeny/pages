@@ -491,3 +491,16 @@ Q-GQA-8은 88% 캐시 절감과 함께 PPL 증가가 3.08%에 불과했습니다
 
 ## Foundation–Expert Paradigm
 https://arxiv.org/pdf/2508.02929
+
+## Cross-Attention Pooling
+가변 길이 시퀀스나 공간 특징 맵(예: 이미지 패치, 토큰, 다중 레이어 hidden state)을 학습 가능한 쿼리(Learnable Query) 또는 다른 모달리티/시퀀스의 쿼리를 이용해 고정 길이 표현으로 압축·집계하는 어텐션 기반 풀링 기법
+
+$$\alpha = \text{softmax}\left(\frac{qE^\top}{\sqrt{d}}\right), \quad h_{\text{fm}} = \alpha E$$
+- $\alpha$: $(1 \times \cancel{d}) \times (\cancel{d} \times L) \xrightarrow{\text{softmax}} (1 \times L)$
+- $h_{\text{fm}}$ 계산: $(1 \times \cancel{L}) \times (\cancel{L} \times d) \longrightarrow \mathbf{(1 \times d)}$  
+
+결과적으로 입력 시퀀스 길이 $L$이 5든 500이든 1~3단계에서 $L$ 크기의 가중치 $\alpha$를 유동적으로 만든 뒤, 4단계에서 $L$을 깔끔하게 소거하기 때문에 항상 동일한 $(1 \times d)$ 고정 벡터를 출력할 수 있다.
+
+
+
+
