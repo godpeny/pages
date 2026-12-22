@@ -171,6 +171,18 @@ $\sum_{i=1}^{m} \left( y^{(i)} - \theta^T x^{(i)} \right)^2$, which is original 
 Loss function is usually a function defined on a data point, prediction and label, and measures the penalty. While cost function is a sum of loss functions over your training set plus some model complexity penalty (regularization). Also, objective function is the most general term for any function that you optimize during training.  
 Therefore, A loss function is a part of a cost function which is a type of an objective function.
 
+### Ordinal Regression
+Ordinal regression(순서형 회귀) 또는 ordinal classification(순서형 분류)은 값 사이의 상대적인 순서(서열)에만 의미가 있는 변수(ordinal variable)를 예측하기 위해 사용하는 회귀 분석 기법입니다. 
+일반적인 수치 예측(회귀)과 범주 예측(분류)의 중간 성격을 가진 문제로 볼 수 있습니다.
+```
+예를 들어 만족도를 1점("매우 나쁨")부터 5점("매우 좋음")까지 평가할 때, 1점과 2점 사이의 차이가 4점과 5점 사이의 차이와 정확히 같다고 보장할 수는 없지만 순서(1 < 2 < 3 < 4 < 5)는 명확합니다. Ordinal regression은 바로 이러한 데이터를 다룹니다.
+```
+- 주요 활용 분야: 사회과학(선호도·만족도 모델링)이나 정보 검색 분야에서 자주 쓰이며, 머신러닝에서는 ranking learning이라고 부르기도 합니다. (단, learning to rank와는 구분됩니다.)
+- 대표적인 모델: Ordered logit(순서형 로짓)과 Ordered probit(순서형 프로빗) 모델이 대표적입니다.
+
+#### 작동 원리
+일반화 선형 모델(GLM)을 사용할 때는 데이터의 계수 벡터($\mathbf{w}$)와 함께 여러 개의 임계값(thresholds, $\theta_1, \dots, \theta_{K-1}$)을 학습합니다. 이 임계값들은 실수 수직선을 $K$개의 구간으로 나누어, 특정 입력값에 대해 결과값이 어떤 순서 등급($1, \dots, K$) 이하에 속할 누적 확률을 계산하는 방식으로 예측합니다.
+
 ## Optimization Algorithms
 ### Direction of Gradient
 If the gradient of a function is non-zero at a point $p$, the direction of the gradient is the direction in which the function increases most quickly from $p$.
