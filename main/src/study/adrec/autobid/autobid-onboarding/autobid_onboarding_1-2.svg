@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-label="효율 순으로 세운 트래픽과 입찰가">
+<rect width="760" height="410" fill="#ffffff"/>
+<text x="60" y="28" font-size="13" fill="#666666" text-anchor="start" font-weight="400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">KPI 1단위당 비용 (CPC · CPA)</text>
+<path d="M60,300 V259 Q60,255 64,255 H136 Q140,255 140,259 V300 Z" fill="#257de0"/>
+<path d="M142,300 V234 Q142,230 146,230 H193 Q197,230 197,234 V300 Z" fill="#257de0"/>
+<path d="M199,300 V209 Q199,205 203,205 H295 Q299,205 299,209 V300 Z" fill="#257de0"/>
+<path d="M301,300 V184 Q301,180 305,180 H342 Q346,180 346,184 V300 Z" fill="#257de0"/>
+<path d="M348,300 V154 Q348,150 352,150 H416 Q420,150 420,154 V300 Z" fill="#257de0"/>
+<path d="M422,300 V114 Q422,110 426,110 H480 Q484,110 484,114 V300 Z" fill="#d9d9d9"/>
+<path d="M486,300 V89 Q486,85 490,85 H527 Q531,85 531,89 V300 Z" fill="#d9d9d9"/>
+<path d="M533,300 V64 Q533,60 537,60 H583 Q587,60 587,64 V300 Z" fill="#d9d9d9"/>
+<path d="M589,300 V42 Q589,38 593,38 H621 Q625,38 625,42 V300 Z" fill="#d9d9d9"/>
+<line x1="60" y1="300" x2="740" y2="300" stroke="#666666" stroke-width="1"/>
+<line x1="60" y1="130" x2="740" y2="130" stroke="#191919" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="740" y="122" font-size="14" fill="#191919" text-anchor="end" font-weight="600" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">입찰가 1/λ</text>
+<path d="M60,309 V314 H420 V309" fill="none" stroke="#666666" stroke-width="1"/>
+<text x="240.0" y="334" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">사는 트래픽</text>
+<text x="240.0" y="354" font-size="12" fill="#666666" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">막대 면적의 합 = 쓴 돈 = 예산 · 너비의 합 = 얻은 KPI</text>
+<path d="M422,309 V314 H625 V309" fill="none" stroke="#666666" stroke-width="1"/>
+<text x="523.5" y="334" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">사지 않는 트래픽</text>
+<text x="523.5" y="354" font-size="12" fill="#666666" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">입찰가보다 비싸다</text>
+<text x="60" y="392" font-size="13" fill="#666666" text-anchor="start" font-weight="400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">효율이 좋은 순으로 세운 트래픽 (막대 너비 = 그 트래픽에서 얻는 KPI)</text>
+</svg>
